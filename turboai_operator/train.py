@@ -16,7 +16,6 @@ import json
 import time
 
 import numpy as np
-import torch
 
 from turboai_operator import RESULTS
 
@@ -68,6 +67,8 @@ def rel_l2(pred, true, mask):
 
 
 def train(epochs=300, batch=8, lr=2e-3, threads=10, seed=0):
+    import torch
+
     torch.manual_seed(seed)
     torch.set_num_threads(threads)
     d = load()
@@ -104,6 +105,8 @@ def train(epochs=300, batch=8, lr=2e-3, threads=10, seed=0):
 
 
 def predict(net=None):
+    import torch
+
     d = load()
     ck = torch.load(RESULTS / "fno.pt", weights_only=False)
     if net is None:

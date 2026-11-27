@@ -1,7 +1,7 @@
 {
  "model": "PhysicsNeMo FNO, 4 Fourier layers, 16 x 16 modes, 32 channels",
  "n_parameters": 4201556,
- "ms_per_case": 26.77234194495461,
+ "ms_per_case": 19.961586052721195,
  "train": {
   "n": 128,
   "rel_l2": {
