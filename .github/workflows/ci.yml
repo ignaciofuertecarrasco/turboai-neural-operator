@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System libraries for gmsh
+        run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libxcursor1 libxft2 libxinerama1 libgomp1
+      - name: Install
+        # the tests do not need PyTorch or PhysicsNeMo
+        run: |
+          pip install "turboai @ git+https://github.com/ignaciofuertecarrasco/TurboAI"
+          pip install --no-deps -e .
+          pip install pytest ruff
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
