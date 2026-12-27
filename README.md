@@ -66,7 +66,7 @@ accurate enough, and does it hold for blades outside the family?
 
 | mean error of the Mach number within 2 mm of the wall | POD-GP | neural operator |
 |---|---|---|
-| test blades of the family | 0.060 | **0.016** |
+| test blades of the family | 0.060 | **0.015** |
 | blades with a local bump | 0.052 | **0.019** |
 
 * The operator is about twice as accurate as the POD-GP over the whole passage and three to four times as accurate
@@ -74,8 +74,8 @@ accurate enough, and does it hold for blades outside the family?
 * It reads the bumps from the geometry and keeps most of its accuracy outside the family (2.5 % → 2.9 %).
 * It does **not** reproduce the strongest effect of a bump: on the rear suction side, where the flow is close to sonic,
   a bump creates a small supersonic pocket closed by a shock (turboai-damage), and neither model predicts it (lower
-  row of the first figure). The three blades with the largest errors are of that kind. 16 bump cases in a data set of
-  128 family blades are not enough to learn it; training data with bumps would be the next step.
+  row of the first figure). The three blades with the largest errors are of that kind. The training set only has
+  smooth blades of the family; adding blades with bumps to it would be the next step.
 * The MeshGraphNet of turboai-shape-ml (10 % and 12 %) is shown for reference only: its errors were computed on the
   CFD mesh, including the far field and the wake region outside this grid, so the numbers are not directly comparable.
 
