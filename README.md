@@ -17,9 +17,10 @@
 </p>
 <!-- header:end -->
 
-**A Fourier neural operator (NVIDIA PhysicsNeMo) that predicts the whole flow field of the LS-89 turbine cascade
-from the blade geometry alone, trained on 128 OpenFOAM solutions and compared with a POD-GP baseline and the
-MeshGraphNet of turboai-shape-ml, on blades from the shape family and on blades with local bumps.**
+**A Fourier neural operator (NVIDIA PhysicsNeMo) that predicts the flow field of the LS-89 turbine cascade from the
+signed distance to the blade, the exit Mach number and the inlet angle. It is trained on 128 OpenFOAM solutions and
+compared with a POD-GP baseline and the MeshGraphNet of turboai-shape-ml, on blades from the shape family and on
+blades with local bumps.**
 
 <!-- glance:start -->
 ## At a glance
@@ -32,14 +33,14 @@ MeshGraphNet of turboai-shape-ml, on blades from the shape family and on blades 
 
 ![CFD, neural operator and errors on an unseen blade and on a blade with a bump](results/figures/fields.png)
 
-## The question
+## Background
 
-The surrogates of turboai-shape-ml need the six shape parameters of the blade family, so they cannot see a blade that
-the family cannot describe, for example one with a local bump. A neural operator learns a map between functions, here
-from a description of the geometry to the flow field, so it can in principle be applied to any outline. Is it
-accurate enough, and does it hold for blades outside the family?
+The Gaussian processes of turboai-shape-ml need the six shape parameters of the blade family, so they cannot be used
+for a blade that the family does not describe, for example one with a local bump. A neural operator learns a map
+between functions, here from a description of the geometry to the flow field, so in principle it accepts any outline.
+This project measures its error on new blades of the family and on blades outside it.
 
-## How it works
+## Method
 
 * **Data**: the 176 OpenFOAM solutions of the shape data set of TurboAI (128 training blades, 32 test blades of the
   family, 16 blades with a local bump or dent), each interpolated from the cell centres onto a regular grid of
@@ -110,19 +111,19 @@ turboai-neural-operator/
 <!-- footer:start -->
 ## The series
 
-| # | Project | Question |
+| # | Project | Contents |
 |:-:|---|---|
 | 1 | [TurboAI](https://github.com/ignaciofuertecarrasco/TurboAI) | OpenFOAM CFD of a transonic vane, checked against the wind tunnel, with a Python API |
 | 2 | [openfoam-viscous-work](https://github.com/ignaciofuertecarrasco/openfoam-viscous-work) | Viscous heating in the rhoSimpleFoam energy equation, added as an fvOption |
-| 3 | [turboai-surrogates](https://github.com/ignaciofuertecarrasco/turboai-surrogates) | How few CFD runs does a millisecond surrogate need? |
-| 4 | [turboai-shape-ml](https://github.com/ignaciofuertecarrasco/turboai-shape-ml) | Gaussian processes or a graph network over blade shape? Design checked by CFD |
-| 5 | [turboai-damage](https://github.com/ignaciofuertecarrasco/turboai-damage) | Where does a 0.4 mm defect hurt, and can a model tell without CFD? |
-| 6 | [turboai-agent](https://github.com/ignaciofuertecarrasco/turboai-agent) | The toolbox as typed tools for an LLM agent (MCP) |
+| 3 | [turboai-surrogates](https://github.com/ignaciofuertecarrasco/turboai-surrogates) | Gaussian-process surrogates over the operating range, active learning, web demo |
+| 4 | [turboai-shape-ml](https://github.com/ignaciofuertecarrasco/turboai-shape-ml) | Surrogates over the blade shape (Gaussian processes, MeshGraphNet), shape optimisation, inverse design |
+| 5 | [turboai-damage](https://github.com/ignaciofuertecarrasco/turboai-damage) | Effect of a 0.4 mm bump or dent on the loss: CFD map and hybrid surrogate |
+| 6 | [turboai-agent](https://github.com/ignaciofuertecarrasco/turboai-agent) | MCP server with the CFD and surrogate tools for an LLM agent |
 | 7 | [vane-thermomech](https://github.com/ignaciofuertecarrasco/vane-thermomech) | CAD → mesh → thermal, static and modal FEA of the cooled vane, CAM, ML data set |
 | 8 | [cax-components](https://github.com/ignaciofuertecarrasco/cax-components) | CFD, FEA and a differentiable surrogate as Tesseract components |
-| 9 | [vane-incidence](https://github.com/ignaciofuertecarrasco/vane-incidence) | What ±20° of off-design incidence does to loss, heat transfer and metal temperature |
-| 10 | **turboai-neural-operator** (this one) | Can a neural operator learn the whole flow field from the blade geometry alone? |
-| 11 | [turboai-multifidelity](https://github.com/ignaciofuertecarrasco/turboai-multifidelity) | Many coarse-mesh runs and a few fine-mesh runs: how few fine runs are enough? |
+| 9 | [vane-incidence](https://github.com/ignaciofuertecarrasco/vane-incidence) | Loss, heat transfer and metal temperature at inlet angles from -20° to +20° |
+| 10 | **turboai-neural-operator** (this one) | Fourier neural operator that predicts the flow field around the vane |
+| 11 | [turboai-multifidelity](https://github.com/ignaciofuertecarrasco/turboai-multifidelity) | Co-kriging with many coarse-mesh runs and a few fine-mesh runs, cost study |
 
 Overview page: https://ignaciofuertecarrasco.github.io/cax-portfolio/
 
